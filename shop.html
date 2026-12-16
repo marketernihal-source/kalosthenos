@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shop activewear — KALOSTHENOS</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="site-header"></div>
+
+<main>
+  <section class="pagehd">
+    <div>
+      <p class="crumbs">Home / <span id="crumb">Shop all</span></p>
+      <h1 class="display" id="title">Shop all</h1>
+    </div>
+    <div class="chips" id="chips"></div>
+  </section>
+
+  <section class="shop">
+    <aside class="filters">
+      <h5>Activity</h5>
+      <label><input type="checkbox" data-act="Train"> Train</label>
+      <label><input type="checkbox" data-act="Run"> Run</label>
+      <label><input type="checkbox" data-act="Yoga"> Yoga</label>
+      <label><input type="checkbox" data-act="Lounge"> Lounge</label>
+      <h5>Size</h5>
+      <div class="sizes"><button>XS</button><button class="on">S</button><button>M</button><button>L</button><button>XL</button><button>XXL</button></div>
+      <h5>Colour</h5>
+      <div class="cols"><i style="background:#151515"></i><i style="background:#2f6f6a"></i><i style="background:#efe9df"></i><i style="background:#9b5a5e"></i><i style="background:#1f2a4d"></i><i style="background:#6d7466"></i><i style="background:#c8a9c4"></i></div>
+      <h5>Feature</h5>
+      <label><input type="checkbox" checked> Squat-proof</label>
+      <label><input type="checkbox"> Pockets</label>
+      <label><input type="checkbox"> UPF 50+</label>
+      <label><input type="checkbox"> Modest coverage</label>
+      <div class="fitcard">
+        <b>Not sure of your size?</b>
+        Answer 3 quick questions and our fit finder recommends your size — 94% get it right first time.
+        <br><a href="product.html?id=aura-legging&size=1">Find my fit →</a>
+      </div>
+    </aside>
+
+    <div>
+      <div class="toolbar">
+        <span id="count"></span>
+        <select aria-label="Sort"><option>Sort: Featured</option><option>Newest</option><option>Price: low to high</option><option>Price: high to low</option><option>Top rated</option></select>
+      </div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+<script>
+  window.page = () => {
+    const cat = params.get('cat'), act = params.get('act');
+    const titles = { women: 'Women', men: 'Men' };
+    const title = cat ? titles[cat] : act ? act : 'Shop all';
+    document.getElementById('title').textContent = title;
+    document.getElementById('crumb').textContent = title;
+    document.title = `${title} activewear — KALOSTHENOS`;
+    const chips = [['Shop all', 'shop.html', !cat && !act], ['Women', 'shop.html?cat=women', cat === 'women'], ['Men', 'shop.html?cat=men', cat === 'men'],
+      ['Train', 'shop.html?act=Train', act === 'Train'], ['Run', 'shop.html?act=Run', act === 'Run'], ['Yoga', 'shop.html?act=Yoga', act === 'Yoga'], ['Lounge', 'shop.html?act=Lounge', act === 'Lounge']];
+    document.getElementById('chips').innerHTML = chips.map(([t, h, on]) => `<a class="${on ? 'on' : ''}" href="${h}">${t}</a>`).join('');
+    if (act) $$(`.filters [data-act="${act}"]`).forEach(x => x.checked = true);
+    let list = PRODUCTS.filter(p => (!cat || p.cat === cat) && (!act || p.act === act));
+    document.getElementById('count').textContent = `${list.length} products`;
+    const html = list.map((p, i) => card(p, i % 3));
+    if (list.length > 5) html.splice(5, 0, `<div class="promo"><p class="eyebrow" style="color:var(--sand)">Build your set</p><h3 class="display">Bra + legging = 15% off</h3><p>${region.code === 'AE' ? 'Add any two pieces to your bag — discount applies at checkout. Split it with Tabby.' : 'Add any two pieces to your bag — discount applies at checkout. COD available.'}</p></div>`);
+    document.getElementById('grid').innerHTML = html.join('');
+    $$('.sizes button').forEach(b => b.onclick = () => b.classList.toggle('on'));
+  };
+</script>
+</body>
+</html>

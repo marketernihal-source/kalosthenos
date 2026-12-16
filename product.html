@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aura Sculpt Legging — KALOSTHENOS</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="site-header"></div>
+
+<main>
+  <p class="crumbs" style="padding:22px var(--pad) 0" id="crumbs"></p>
+  <section class="pdp">
+    <div class="gallery" id="gallery"></div>
+
+    <div class="buy">
+      <div class="rating"><span class="stars" style="color:var(--oxide)">★★★★★</span><span id="rv"></span></div>
+      <h1 class="display" id="name"></h1>
+      <p class="muted" id="sub"></p>
+      <p class="pprice" id="pprice"></p>
+      <div class="bnpl" data-ae><b>tabby</b><span id="bnplAe"></span></div>
+      <div class="bnpl" data-in><b>UPI</b><span id="bnplIn"></span></div>
+
+      <div class="opt">
+        <div class="opt__hd"><span>Colour: <b id="colName">Deep Teal</b></span></div>
+        <div class="pcols" id="pcols"></div>
+      </div>
+
+      <div class="opt">
+        <div class="opt__hd"><span>Size: <b id="sizeName">Select a size</b></span><a href="#" id="sgBtn">Size guide</a></div>
+        <div class="psizes" id="psizes"></div>
+      </div>
+
+      <div class="fit">
+        <div style="flex:1">
+          <div style="display:flex;justify-content:space-between;margin-bottom:10px"><b>True to size</b><span class="muted">Based on 312 reviews</span></div>
+          <div class="fit__bar"><i></i></div>
+          <small><span>Runs small</span><span>Perfect</span><span>Runs large</span></small>
+        </div>
+      </div>
+
+      <div class="addrow">
+        <button class="btn btn--full" id="add">Add to bag</button>
+        <button class="wish" aria-label="Wishlist">♡</button>
+      </div>
+
+      <div class="deliver">
+        <div data-ae><svg viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="17.5" r="1.7"/><circle cx="17" cy="17.5" r="1.7"/></svg><span>Order within <b>3 h 42 min</b> for <b>next-day delivery</b> in Dubai, Sharjah &amp; Abu Dhabi. Free over AED 200.</span></div>
+        <div data-in><svg viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="17.5" r="1.7"/><circle cx="17" cy="17.5" r="1.7"/></svg><span style="flex:1">Check delivery date &amp; COD for your pincode<span class="pin"><input placeholder="Enter pincode" value="400050"><button onclick="this.parentNode.nextElementSibling.style.display='block'">Check</button></span><span style="display:none;margin-top:6px;color:var(--teal)"><b>Delivery by Fri, 18 Dec · COD available ✓</b></span></span></div>
+        <div><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0114-5.3M20 12a8 8 0 01-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg><span><b>Free 30-day size exchange.</b> Wrong fit? Swap it from your account in two taps.</span></div>
+      </div>
+
+      <details open><summary>Why you'll love it</summary><ul><li>SthenoKnit™ cool-touch fabric, −2°C on skin</li><li>High-rise sculpt waistband that doesn't roll</li><li>Squat-proof, zero see-through, tested to 4-way stretch</li><li>Hidden waistband pocket fits a phone or card</li></ul></details>
+      <details><summary>Fabric &amp; care</summary><p>76% recycled nylon, 24% elastane. UPF 50+. Machine wash cold, hang dry. Do not tumble dry.</p></details>
+      <details><summary>Shipping &amp; exchanges</summary><p data-ae>UAE: next-day in Dubai, Sharjah and Abu Dhabi; 2 days for other emirates. Cash on delivery available. Free returns within 30 days.</p><p data-in>India: 2–5 days to 19,000+ pincodes. COD on orders up to ₹10,000. Free size exchange within 30 days.</p></details>
+      <details><summary>FAQ</summary><p><b>Is the Aura legging see-through when squatting?</b><br>No. Every batch is squat-tested in studio light before release.<br><br><b>Is it good for hot yoga?</b><br>Yes — the fabric dries in about 12 minutes and stays cool on skin.</p></details>
+    </div>
+  </section>
+
+  <section class="sec" style="padding-top:20px">
+    <div class="sec__hd"><div><p class="eyebrow">Complete the look</p><h2 class="display">Pairs well with</h2></div></div>
+    <div class="look" id="look"></div>
+  </section>
+</main>
+
+<div class="modal" id="sg">
+  <div class="modal__box">
+    <div style="display:flex;justify-content:space-between;align-items:center"><h3 class="display" style="font-size:30px">Size guide</h3><button onclick="sg.classList.remove('open')">✕</button></div>
+    <table>
+      <tr><th>Size</th><th>Waist (cm)</th><th>Hip (cm)</th><th>UK</th><th>IN</th></tr>
+      <tr><td>XS</td><td>60–64</td><td>86–90</td><td>6</td><td>26</td></tr>
+      <tr><td>S</td><td>65–69</td><td>91–95</td><td>8</td><td>28</td></tr>
+      <tr><td>M</td><td>70–74</td><td>96–100</td><td>10</td><td>30</td></tr>
+      <tr><td>L</td><td>75–80</td><td>101–106</td><td>12</td><td>32</td></tr>
+      <tr><td>XL</td><td>81–86</td><td>107–112</td><td>14</td><td>34</td></tr>
+    </table>
+  </div>
+</div>
+
+<div id="site-footer"></div>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+<script>
+  window.page = () => {
+    const p = PRODUCTS.find(x => x.id === params.get('id')) || PRODUCTS[0];
+    document.title = `${p.name} — KALOSTHENOS`;
+    $('#crumbs').textContent = `Home / ${p.cat === 'women' ? 'Women' : 'Men'} / ${p.act} / ${p.name}`;
+    $('#name').textContent = p.name;
+    $('#sub').textContent = `${p.cat === 'women' ? "Women's" : "Men's"} ${p.act.toLowerCase()} · SthenoKnit™`;
+    $('#rv').textContent = `${p.rating} · ${p.reviews} reviews`;
+    $('#pprice').textContent = price(p);
+    $('#bnplAe').innerHTML = `4 interest-free payments of <b>AED ${(p.aed / 4).toFixed(2)}</b>. No fees.`;
+    $('#bnplIn').innerHTML = `Pay with UPI, cards or <b>3 EMIs of ₹${Math.round(p.inr / 3).toLocaleString('en-IN')}</b>. COD available.`;
+    const names = { '#2f6f6a': 'Deep Teal', '#151515': 'Onyx', '#8a6f86': 'Dusk', '#9b5a5e': 'Clay Rose', '#efe9df': 'Bone', '#c9b79c': 'Dune', '#1f2a4d': 'Midnight', '#b3261e': 'Ember', '#9cc3e6': 'Sky', '#c8a9c4': 'Lilac', '#6d7466': 'Olive', '#4a4f57': 'Slate', '#5b5248': 'Earth' };
+    $('#pcols').innerHTML = p.colors.map((c, i) => `<i class="${i ? '' : 'on'}" style="background:${c}" data-n="${names[c] || ''}"></i>`).join('');
+    $('#colName').textContent = names[p.colors[0]];
+    $$('#pcols i').forEach(i => i.onclick = () => { $$('#pcols i').forEach(x => x.classList.remove('on')); i.classList.add('on'); $('#colName').textContent = i.dataset.n; });
+    let size = 'S';
+    $('#psizes').innerHTML = ['XS', 'S', 'M', 'L', 'XL', 'XXL'].map(s => `<button class="${s === 'S' ? 'on' : ''} ${s === 'XL' ? 'low' : ''}">${s}</button>`).join('');
+    $('#sizeName').textContent = 'S — recommended for you';
+    $$('#psizes button').forEach(b => b.onclick = () => { $$('#psizes button').forEach(x => x.classList.remove('on')); b.classList.add('on'); size = b.textContent; $('#sizeName').textContent = size; });
+    $('#add').onclick = () => addToCart(p.id, size);
+    const sg = $('#sg'); window.sg = sg;
+    $('#sgBtn').onclick = e => { e.preventDefault(); sg.classList.add('open'); };
+    sg.onclick = e => { if (e.target === sg) sg.classList.remove('open'); };
+    if (params.get('size')) sg.classList.add('open');
+    $('#gallery').innerHTML = `
+      <div><img src="${IMG(p.img, 1100, 1375)}" alt="${p.name}"></div>
+      ${p.img2 ? `<div><img src="${IMG(p.img2, 1100, 1375)}" alt="${p.name} on body"></div>` : `<div><img src="${IMG(p.img, 1100, 1375)}" style="object-position:30% 20%;transform:scale(1.5)" alt=""></div>`}
+      <div class="macro"><b>SthenoKnit™</b><span>Cool-touch · UPF 50+ · 4-way stretch · dries in 12 min</span></div>
+      <div><img src="https://images.unsplash.com/photo-1645318800735-737d3a422de6?w=1100&h=1375&fit=crop&q=80&auto=format" alt="Styled for yoga"></div>`;
+    const look = PRODUCTS.filter(x => x.cat === p.cat && x.id !== p.id).slice(0, 4);
+    $('#look').innerHTML = look.map((x, i) => card(x, i)).join('');
+    // Product structured data for Google + AI assistants
+    const ld = document.createElement('script'); ld.type = 'application/ld+json';
+    ld.textContent = JSON.stringify({ '@context': 'https://schema.org', '@type': 'Product', name: p.name, brand: { '@type': 'Brand', name: 'KALOSTHENOS' }, image: IMG(p.img), aggregateRating: { '@type': 'AggregateRating', ratingValue: p.rating, reviewCount: p.reviews },
+      offers: [{ '@type': 'Offer', priceCurrency: 'AED', price: p.aed, availability: 'https://schema.org/InStock', eligibleRegion: 'AE' }, { '@type': 'Offer', priceCurrency: 'INR', price: p.inr, availability: 'https://schema.org/InStock', eligibleRegion: 'IN' }] });
+    document.head.appendChild(ld);
+  };
+</script>
+</body>
+</html>
